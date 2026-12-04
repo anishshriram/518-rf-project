@@ -18,6 +18,7 @@ cp config.example.toml config.toml   # optional; set your tag ID and location
 
 ```bash
 scripts/run_sim.sh normal 60     # simulator: scenario, speed
+scripts/run_sim.sh suggestions 60  # cool, clear readings for dashboard suggestions
 scripts/run_mac.sh               # real receiver on macOS
 ```
 

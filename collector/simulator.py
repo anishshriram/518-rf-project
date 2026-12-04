@@ -55,6 +55,10 @@ SCENARIOS = {
     "night_activity": Scenario(),
     "tag_dies": Scenario(),
     "sun_exposed": Scenario(mean_c=8, dew_point_c=0, cloud=1.0, drift=False),
+    # Clear, cool conditions for demonstrating the dashboard's clothing advice.
+    "suggestions": Scenario(
+        mean_c=8, amplitude_c=2, dew_point_c=1, cloud=1.0, drift=False
+    ),
     "covered": Scenario(mean_c=0.5, amplitude_c=0.3, dew_point_c=-2, drift=False),
     "rssi_shift": Scenario(),
 }

@@ -149,7 +149,23 @@ export class Now {
     if (r && !stale && r.quality === "good") {
       const rec = c.recommendations;
       const open = this.events.find((e) => e.type === "open_windows" && e.end_ms === null);
-      if (rec.open_windows && open) items.push(["window", "Good time to open windows", `It is ${withUnit(r.temp_c)} outside with a dew point of ${withUnit(r.dew_point_c)}, cooler than the ${withUnit(c.home.indoor_setpoint_c)} you set for indoors.`]);
+      const temp = r.temp_c;
+      if (temp <= 5) items.push(["info", "Bundle up", `At ${withUnit(temp)}, a warm coat and extra layers may be comfortable. Wind is not measured, so it may feel colder outside.`]);
+      else if (temp <= 12) items.push(["info", "Bring a light jacket", `At ${withUnit(temp)}, a jacket or extra layer may be useful.`]);
+      else if (temp >= 29) items.push(["sun", "Dress for the heat", `At ${withUnit(temp)}${isMissing(r.feels_like_c) ? "" : ` (feels like ${withUnit(r.feels_like_c)})`}, choose breathable, lightweight clothing and take breaks in the shade.`]);
+      if (temp >= 25 && r.rh_pct >= 60) {
+        items.push(["drop", "A sweat towel may come in handy", `It is ${withUnit(temp)} with ${formatNumber(r.rh_pct, 0)}% humidity. Warm, humid air can make sweating more likely, so consider bringing a small towel and water.`]);
+      }
+
+      const bright = c.sun.is_daylight && !c.flags.calibrating_light && !isMissing(r.light_norm) && r.light_norm >= 0.55;
+      if (bright) {
+        items.push(["sun", "Bright sun outside", "Sunglasses and a hat or shade may help. Light-colored clothing reflects more sunlight and can feel cooler. Brightness is measured here; UV strength is not."]);
+      } else if (c.sun.is_daylight && !c.flags.calibrating_light && !isMissing(c.clearness) && c.clearness < 0.3) {
+        items.push(["cloud", "Dimmer daylight", "Darker colors may be easier to see in this low light. This is based on the station's light sensor, not a visibility measurement."]);
+      }
+      if (c.sun.is_daylight && c.sun.elevation_deg >= 30 && bright) {
+        items.push(["sun", "Plan for sun exposure", "Consider shade, a hat, or a sun umbrella while outdoors. The station cannot measure UV, so use local UV guidance for sun protection." ]);
+      }
       if (!isMissing(rec.laundry_score) && c.sun.is_daylight) {
         const word = rec.laundry_score >= 70 ? "great" : rec.laundry_score >= 40 ? "fair" : "poor";
         items.push(["laundry", `Laundry drying: ${word}`, `A rough score of ${Math.round(rec.laundry_score)} out of 100 from ${withUnit(r.temp_c)}, ${formatNumber(r.rh_pct, 0)}% humidity and the light. Wind is not measured.`]);

@@ -12,6 +12,9 @@ try {
 export function setDefaultUnit(unit) {
   const before = fahrenheit;
   if (!chosen) fahrenheit = unit === "F";
+  if (fahrenheit !== before) {
+  window.dispatchEvent(new Event("temperature-unit-change"));
+}
   return fahrenheit !== before;
 }
 
@@ -20,6 +23,7 @@ export const tempUnit = () => (fahrenheit ? "°F" : "°C");
 export function chooseUnit(unit) {
   fahrenheit = unit === "F";
   chosen = true;
+  window.dispatchEvent(new Event("temperature-unit-change"));
   try {
     localStorage.setItem("unit", unit);
   } catch { /* storage may be blocked */ }

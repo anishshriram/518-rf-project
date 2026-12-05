@@ -1,8 +1,8 @@
 /* Tokens */
 :root {
   color-scheme: light;
-  --page: #f4f2ed;
-  --surface: #fbfaf7;
+  --page: #f6f5f1;
+  --surface: #fdfcfa;
   --text: #1e1d1a;
   --text-2: #5a5750;
   --line: #dcd8ce;
@@ -30,7 +30,7 @@
   --s5: 24px;
   --s6: 32px;
   --s7: 48px;
-  --radius: 6px;
+  --radius: 3px;
   --small: 0.875rem;
   --body: 1rem;
   --medium: 1.25rem;
@@ -288,4 +288,100 @@ td.notes { white-space: normal; min-width: 220px; text-align: left; }
 }
 @media (forced-colors: active) {
   .segmented button[aria-pressed="true"] { text-decoration: underline; }
+}
+
+
+/* ===== Dashboard (index.html): editorial type + a sky-tinted hero ===== */
+.dash {
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --base-bg: var(--surface); --base-fg: var(--text); --base-fg2: var(--text-2);
+}
+.dash main { max-width: 1100px; padding-top: var(--s5); }
+.dash main > * + * { margin-top: var(--s6); }
+.dash .top { border-bottom: 2px solid var(--text); }
+.dash .identity h1 { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; }
+.dash .trust { font-family: var(--mono); font-size: 0.78rem; }
+.dash .trust li + li::before { content: "/"; color: var(--control); margin-right: var(--s3); }
+.dash .section-head h2, .dash .suggestions > h2 { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; }
+.dash .section-head { border-top: 2px solid var(--text); padding-top: var(--s3); }
+.dash .suggestions > h2 { border-top: 2px solid var(--text); padding-top: var(--s3); }
+.dash .panel { background: none; border: 0; padding: 0; }
+.dash .health.panel { border-top: 2px solid var(--text); border-bottom: 1px solid var(--line); }
+.dash .meta, .dash .inline-facts dt, .dash .now h3 { font-family: var(--mono); font-size: 0.75rem; }
+.dash .now h3 { text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* Hero: the block takes its colors from the sky */
+.dash .now {
+  --sky-bg: var(--base-bg); --sky-fg: var(--base-fg); --sky-fg2: var(--base-fg2);
+  background: var(--sky-bg); color: var(--sky-fg);
+  --text: var(--sky-fg); --text-2: var(--sky-fg2); --accent: var(--sky-fg);
+  --line: color-mix(in srgb, var(--sky-fg) 22%, transparent);
+  --surface: var(--sky-bg);
+  padding: var(--s5) var(--s6) var(--s4); transition: background-color 0.6s;
+}
+body[data-sky="night"] .now    { --sky-bg: #121c36; --sky-fg: #f2efe6; --sky-fg2: #aeb8d4; }
+body[data-sky="twilight"] .now { --sky-bg: #f0a878; --sky-fg: #2c1608; --sky-fg2: #6e3f22; }
+body[data-sky="clear"] .now    { --sky-bg: #ffdb4a; --sky-fg: #271e00; --sky-fg2: #5d4b05; }
+body[data-sky="partly"] .now   { --sky-bg: #c4dbe6; --sky-fg: #10242d; --sky-fg2: #3b5662; }
+body[data-sky="cloud"] .now    { --sky-bg: #c8cbd0; --sky-fg: #1b1e23; --sky-fg2: #484d55; }
+.dash .now > .section-head { border-top: 0; padding-top: 0; }
+.dash .now .section-head h2 { font-size: 1rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+.dash .now-grid { gap: 0; align-items: end; }
+.dash .metric { padding: 0 var(--s5); border-left: 1px solid var(--line); }
+.dash .metric.primary { padding-left: 0; border-left: 0; }
+.dash .reading { font-family: var(--serif); font-weight: 400; }
+.dash .reading.big { font-size: clamp(5rem, 13vw, 8.5rem); line-height: 0.95; letter-spacing: -0.03em; }
+.dash .reading .unit { font-family: var(--mono); }
+.dash .reading.sky { font-size: 1.6rem; }
+.dash .inline-facts dd { font-family: var(--mono); font-size: 0.95rem; font-weight: 500; }
+.dash .inline-facts { padding-top: var(--s3); border-top: 1px solid var(--line); }
+.dash .humidity-card::after {
+  content: ""; display: block; height: 8px; margin-top: var(--s4);
+  background: linear-gradient(var(--sky-fg), var(--sky-fg)) left / calc(var(--w, 0) * 1%) 100% no-repeat, var(--line);
+}
+.dash .humidity-card { --w: var(--rh, 0); }
+.dash .now > details { border-top: 1px solid var(--line); border-bottom: 0; margin-top: var(--s5); }
+.dash .now .note { color: var(--sky-fg); }
+
+/* Suggestions */
+.dash .suggestions ul { gap: var(--s3) var(--s6); }
+.dash .suggestions li { padding-left: var(--s3); border-left: 3px solid var(--temp); }
+.dash .suggestions li > .icon { color: var(--text); }
+
+/* Charts */
+.dash .chart-options { padding: 0; font-family: var(--mono); font-size: 0.78rem; }
+.dash .plot { background: none; border-top: 1px solid var(--line); border-radius: 0; }
+.dash figcaption h3 { font-family: var(--serif); font-size: 1.1rem; }
+
+/* Days and events */
+.dash .lower { gap: var(--s7); }
+.dash .days .bar { height: 8px; border-radius: 0; }
+.dash .days .bar i { border-radius: 0; }
+.dash .days .num { font-family: var(--mono); }
+.dash .timeline li { border-bottom: 1px solid var(--line); }
+.dash footer.site { font-family: var(--mono); font-size: 0.75rem; border-top: 2px solid var(--text); }
+
+/* Temperature range bar: today's low to high, with a tick for now */
+.therm { margin-top: var(--s4); }
+.therm-track { position: relative; height: 18px; }
+.therm-track::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: var(--line); }
+.therm-range { position: absolute; top: 5px; height: 8px; background: var(--sky-fg); opacity: 0.35; }
+.therm-now { position: absolute; top: 0; width: 4px; height: 18px; margin-left: -2px; background: var(--sky-fg); }
+.therm-labels { display: flex; justify-content: space-between; margin-top: var(--s1); font-family: var(--mono); font-size: 0.75rem; color: var(--sky-fg2); }
+
+/* Sun path */
+.sunpath { display: block; width: 100%; max-width: 260px; height: auto; margin-top: var(--s4); overflow: visible; }
+.sunpath path { fill: none; stroke: var(--sky-fg); stroke-width: 2; }
+.sunpath .ahead { stroke-dasharray: 3 5; opacity: 0.5; }
+.sunpath .done { stroke-width: 3; }
+.sunpath line { stroke: var(--sky-fg); stroke-width: 1; opacity: 0.5; }
+.sunpath circle { fill: var(--sky-fg); stroke: var(--sky-bg); stroke-width: 3; }
+.sunpath circle.below { fill: var(--sky-bg); stroke: var(--sky-fg); stroke-width: 2; }
+
+@media (max-width: 899px) {
+  .dash .now { padding: var(--s4); }
+  .dash .metric { padding: var(--s4) 0 0; border-left: 0; border-top: 1px solid var(--line); margin-top: var(--s4); }
+  .dash .metric.primary { border-top: 0; margin-top: 0; padding-top: 0; }
+  .dash .supporting { padding-left: 0; }
 }

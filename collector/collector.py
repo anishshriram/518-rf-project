@@ -8,7 +8,6 @@ import argparse
 import logging
 import math
 import os
-import pty
 import queue
 import shlex
 import signal
@@ -319,7 +318,37 @@ def read_replay(path: str, speed: float, pipeline: Pipeline) -> None:
 
 def read_child(command: list[str]) -> Iterator[str]:
     """Run a program inside a pseudo-terminal, so that it does not buffer its
-    output, and yield its lines until it exits."""
+    output, and yield its lines until it exits. Windows has no `pty` module, so
+    there we read the child's stdout and stderr through ordinary pipes."""
+    if os.name == "nt":
+        process = subprocess.Popen(
+            command,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            bufsize=1,
+        )
+        try:
+            assert process.stdout is not None
+            for line in process.stdout:
+                yield line if line.endswith("\n") else line + "\n"
+        finally:
+            process.stdout.close()
+            if process.poll() is None:
+                process.terminate()
+            try:
+                process.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+        logger.info("Child exited with status %s", process.returncode)
+        return
+
+    import pty
+
     master, slave = pty.openpty()
     try:
         process = subprocess.Popen(

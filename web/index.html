@@ -7,6 +7,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/styles.css">
 </head>
+<script type="module" src="js/weather.js"></script>
 <body>
   <a class="skip" href="#now">Skip to current conditions</a>
   <div class="top">
@@ -45,6 +46,41 @@
         <li>Compare the tag ID in <a class="editing" href="settings.html">Settings</a> with the sticker on the tag.</li>
       </ol>
     </section>
+
+  <section aria-labelledby="google-weather-title">
+    <h2 id="google-weather-title">Google Weather</h2>
+    <p id="weather-location">Using the station’s configured location.</p>
+
+    <button id="use-my-location" type="button">Use my location</button>
+    <button id="use-station-location" type="button">Use station location</button>
+
+    <p id="google-weather-status" role="status" aria-live="polite">
+      Loading weather…
+    </p>
+
+    <dl class="inline-facts">
+      <div>
+        <dt>Temperature</dt>
+        <dd id="google-temperature">—</dd>
+      </div>
+      <div>
+        <dt>Feels like</dt>
+        <dd id="google-feels-like">—</dd>
+      </div>
+      <div>
+        <dt>Conditions</dt>
+        <dd id="google-condition">—</dd>
+      </div>
+    </dl>
+
+    <p id="google-weather-updated" class="meta"></p>
+    <p id="weather-comparison" role="status">
+  Waiting for sensor readings to compare with Google Weather.
+</p>
+  </section>
+
+
+
 
     <section id="now" class="now" aria-labelledby="now-title" aria-busy="true">
       <div class="section-head">

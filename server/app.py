@@ -2,7 +2,7 @@
 
 Run with `python -m server.app`.
 """
-
+from server.google_weather import fetch_current_weather
 import asyncio
 import copy
 import hmac
@@ -269,6 +269,23 @@ def create_app(config: Config) -> FastAPI:
                 [add_light(app.state.db, reading) for reading in readings]
             )
         return counts
+
+    @app.get("/api/weather", summary="Google weather for a location")
+    def get_weather(
+        latitude: Annotated[float | None, Query(ge=-90, le=90)] = None,
+        longitude: Annotated[float | None, Query(ge=-180, le=180)] = None,
+    ) -> dict:
+        if (latitude is None) != (longitude is None):
+            raise HTTPException(
+                status_code=422,
+                detail="Provide both latitude and longitude.",
+            )
+
+        if latitude is None:
+            latitude = config.station.latitude
+            longitude = config.station.longitude
+
+        return fetch_current_weather(latitude, longitude)
 
     @app.get("/api/current", summary="Latest reading and tag status")
     def get_current(http: Request) -> dict:

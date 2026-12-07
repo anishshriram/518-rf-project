@@ -1,40 +1,58 @@
-"""Fetch current conditions from Google's Weather API."""
+"""Current conditions from Google's Weather API, for comparison with the tag.
+
+Each lookup may be billed to the key's owner, so answers are kept for 5 minutes,
+coordinates are rounded to about 1 km, and lookups for places other than the
+station are limited per hour.
+"""
 
 import os
+import threading
+import time
+from collections import deque
 from datetime import datetime, timezone
 
 import httpx
 
-from functools import lru_cache
-import time
+CURRENT_CONDITIONS_URL = "https://weather.googleapis.com/v1/currentConditions:lookup"
+CACHE_S = 300
+OTHER_PLACES_PER_HOUR = 30
+DIGITS = 2  # about 1 km
 
-CURRENT_CONDITIONS_URL = (
-    "https://weather.googleapis.com/v1/currentConditions:lookup"
-)
-
-
-def fetch_current_weather(latitude: float, longitude: float) -> dict:
-    return _fetch_cached(
-        latitude,
-        longitude,
-        int(time.monotonic() // 300),
-    ).copy()
+_lock = threading.Lock()
+_cache: dict[tuple[float, float], tuple[float, dict]] = {}
+_other_lookups: deque[float] = deque()
 
 
-@lru_cache(maxsize=128)
-def _fetch_cached(
-    latitude: float,
-    longitude: float,
-    refresh_window: int,
-) -> dict:
+def fetch_current_weather(latitude: float, longitude: float, station: bool) -> dict:
+    """Weather at a place; `station` is False for any other place."""
+    key = (round(latitude, DIGITS), round(longitude, DIGITS))
+    now = time.monotonic()
+    with _lock:
+        cached = _cache.get(key)
+        if cached and now - cached[0] < CACHE_S:
+            return dict(cached[1])
+        if not station:
+            while _other_lookups and now - _other_lookups[0] >= 3600:
+                _other_lookups.popleft()
+            if len(_other_lookups) >= OTHER_PLACES_PER_HOUR:
+                return _unavailable("Too many weather lookups; try again later.")
+            _other_lookups.append(now)
+    result = _fetch(*key)
+    with _lock:
+        if len(_cache) > 500:
+            _cache.clear()
+        _cache[key] = (now, result)
+    return dict(result)
 
+
+def _unavailable(error: str) -> dict:
+    return {"available": False, "error": error}
+
+
+def _fetch(latitude: float, longitude: float) -> dict:
     api_key = os.environ.get("GOOGLE_WEATHER_API_KEY", "").strip()
-
     if not api_key:
-        return {
-            "available": False,
-            "error": "Google Weather API key is not configured.",
-        }
+        return _unavailable("Google Weather API key is not configured.")
 
     params = {
         "location.latitude": latitude,
@@ -42,7 +60,6 @@ def _fetch_cached(
         "unitsSystem": "METRIC",
         "languageCode": "en",
     }
-
     try:
         response = httpx.get(
             CURRENT_CONDITIONS_URL,
@@ -50,35 +67,20 @@ def _fetch_cached(
             headers={"X-Goog-Api-Key": api_key},
             timeout=10.0,
         )
-    except httpx.RequestError:
-        return {
-            "available": False,
-            "error": "Could not connect to Google Weather.",
-        }
-
+    except httpx.HTTPError:
+        return _unavailable("Could not connect to Google Weather.")
     if response.status_code != 200:
-        return {
-            "available": False,
-            "error": (
-                "Google Weather request failed "
-                f"(HTTP {response.status_code})."
-            ),
-        }
+        return _unavailable(
+            f"Google Weather request failed (HTTP {response.status_code})."
+        )
 
     try:
         data = response.json()
-        temperature = data["temperature"]["degrees"]
+        temperature = float(data["temperature"]["degrees"])
         feels_like = data.get("feelsLikeTemperature", {}).get("degrees")
-        condition = (
-            data.get("weatherCondition", {})
-            .get("description", {})
-            .get("text")
-        )
+        condition = data.get("weatherCondition", {}).get("description", {}).get("text")
     except (ValueError, KeyError, TypeError, AttributeError):
-        return {
-            "available": False,
-            "error": "Google Weather returned an unexpected response.",
-        }
+        return _unavailable("Google Weather returned an unexpected response.")
 
     return {
         "available": True,

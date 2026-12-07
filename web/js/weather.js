@@ -37,6 +37,7 @@ async function loadWeather() {
   }
 
   statusText.textContent = "Loading Google Weather…";
+  updated.textContent = "";
 
   try {
     const response = await fetch(url, {
@@ -63,16 +64,13 @@ async function loadWeather() {
     const observed = new Date(weather.observed_at);
     updated.textContent = Number.isNaN(observed.getTime())
       ? ""
-      : `Google weather time: ${observed.toLocaleString()}`;
-
-    const coordinates =
-      `${weather.latitude.toFixed(4)}, ${weather.longitude.toFixed(4)}`;
+      : `Google’s reading from ${observed.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}.`;
 
     locationText.textContent = selectedLocation
-      ? `Using your device location (${coordinates}). Compare with the sensor when it is nearby.`
-      : `Using the station’s configured location (${coordinates}).`;
+      ? "Using your location. The comparison only means something near the station."
+      : "Using the station’s location.";
 
-    statusText.textContent = "Weather loaded.";
+    statusText.textContent = "";
   } catch (error) {
     if (currentRequest !== requestNumber) return;
 
@@ -82,7 +80,6 @@ async function loadWeather() {
       error.name === "TimeoutError"
         ? "Weather request timed out. Try again shortly."
         : error.message;
-        renderComparison();
   }
 }
 

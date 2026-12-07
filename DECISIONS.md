@@ -251,3 +251,19 @@ Choices made where the spec was ambiguous or the environment differed from it.
   the station is.
 - **The default ingest token** only works on the station computer.
 - **At most 100 live viewers** at once.
+
+## Friends' branches: suggestions and Google Weather
+
+- **Merged:** `rishab-edits` (clothing and sun suggestions, a `suggestions`
+  simulator scenario, Windows support for `--spawn`) and `weather` (Google Weather
+  comparison).
+- **Open-windows suggestion** was dropped by accident in `rishab-edits`; restored.
+- **Google Weather costs money per lookup,** and the dashboard can be public. Answers
+  are cached for 5 minutes per place, coordinates are rounded to 2 decimals, and
+  lookups for places other than the station are limited to 30 an hour.
+- **The station's coordinates** are not returned to other viewers, as in
+  `/api/current`.
+- **The comparison box** comes after the station's own sections, so the sensor's
+  readings stay first.
+- **Untested:** the real Google API (no key here; tested against a stand-in), and
+  Windows.

@@ -289,3 +289,5 @@ td.notes { white-space: normal; min-width: 220px; text-align: left; }
 @media (forced-colors: active) {
   .segmented button[aria-pressed="true"] { text-decoration: underline; }
 }
+.google-weather .actions { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.google-weather #weather-comparison { margin-top: var(--s3); }

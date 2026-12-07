@@ -42,6 +42,21 @@ the same Wi-Fi can open the dashboard. `scripts/share.sh` shows the link;
 people can only look: settings and alerts can be changed only on the station
 computer, and the coordinates are hidden from everyone else.
 
+## Google Weather comparison (optional)
+
+The dashboard can show Google's current conditions next to the tag's readings.
+Create a Google Maps Platform key with the Weather API enabled and start the
+station with it:
+
+```bash
+export GOOGLE_WEATHER_API_KEY=your-key
+scripts/run_mac.sh
+```
+
+Lookups may be billed to the key's owner. Answers are kept for 5 minutes and
+lookups for other places than the station are limited to 30 per hour. Never
+commit the key.
+
 ## Alert emails (optional)
 
 Set `alerts.email_enabled` and `alerts.email_to` in `config.toml`, and the

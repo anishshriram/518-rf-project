@@ -2,7 +2,7 @@
 
 Run with `python -m server.app`.
 """
-from server.google_weather import fetch_current_weather
+
 import asyncio
 import copy
 import hmac
@@ -37,6 +37,7 @@ from server.access import is_local, local_only
 from server.alerts import AlertManager, channel_enabled, query_events
 from server.calibration import Calibrator
 from server.config import Config, ConfigError, load_config
+from server.google_weather import fetch_current_weather
 from server.inference import Engine
 from server.ingest import IngestRequest, ingest
 from server.stream import Broadcaster
@@ -270,8 +271,9 @@ def create_app(config: Config) -> FastAPI:
             )
         return counts
 
-    @app.get("/api/weather", summary="Google weather for a location")
+    @app.get("/api/weather", summary="Google weather at the station or a place")
     def get_weather(
+        http: Request,
         latitude: Annotated[float | None, Query(ge=-90, le=90)] = None,
         longitude: Annotated[float | None, Query(ge=-180, le=180)] = None,
     ) -> dict:
@@ -281,11 +283,15 @@ def create_app(config: Config) -> FastAPI:
                 detail="Provide both latitude and longitude.",
             )
 
-        if latitude is None:
-            latitude = config.station.latitude
-            longitude = config.station.longitude
-
-        return fetch_current_weather(latitude, longitude)
+        if latitude is not None:
+            return fetch_current_weather(latitude, longitude, station=False)
+        weather = fetch_current_weather(
+            config.station.latitude, config.station.longitude, station=True
+        )
+        if not is_local(http):
+            # Other viewers do not see the coordinates (see /api/current).
+            weather.update(latitude=None, longitude=None)
+        return weather
 
     @app.get("/api/current", summary="Latest reading and tag status")
     def get_current(http: Request) -> dict:

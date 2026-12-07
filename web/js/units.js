@@ -12,9 +12,7 @@ try {
 export function setDefaultUnit(unit) {
   const before = fahrenheit;
   if (!chosen) fahrenheit = unit === "F";
-  if (fahrenheit !== before) {
-  window.dispatchEvent(new Event("temperature-unit-change"));
-}
+  if (fahrenheit !== before) window.dispatchEvent(new Event("temperature-unit-change"));
   return fahrenheit !== before;
 }
 

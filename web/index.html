@@ -7,7 +7,6 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<script type="module" src="js/weather.js"></script>
 <body>
   <a class="skip" href="#now">Skip to current conditions</a>
   <div class="top">
@@ -46,41 +45,6 @@
         <li>Compare the tag ID in <a class="editing" href="settings.html">Settings</a> with the sticker on the tag.</li>
       </ol>
     </section>
-
-  <section aria-labelledby="google-weather-title">
-    <h2 id="google-weather-title">Google Weather</h2>
-    <p id="weather-location">Using the station’s configured location.</p>
-
-    <button id="use-my-location" type="button">Use my location</button>
-    <button id="use-station-location" type="button">Use station location</button>
-
-    <p id="google-weather-status" role="status" aria-live="polite">
-      Loading weather…
-    </p>
-
-    <dl class="inline-facts">
-      <div>
-        <dt>Temperature</dt>
-        <dd id="google-temperature">—</dd>
-      </div>
-      <div>
-        <dt>Feels like</dt>
-        <dd id="google-feels-like">—</dd>
-      </div>
-      <div>
-        <dt>Conditions</dt>
-        <dd id="google-condition">—</dd>
-      </div>
-    </dl>
-
-    <p id="google-weather-updated" class="meta"></p>
-    <p id="weather-comparison" role="status">
-  Waiting for sensor readings to compare with Google Weather.
-</p>
-  </section>
-
-
-
 
     <section id="now" class="now" aria-labelledby="now-title" aria-busy="true">
       <div class="section-head">
@@ -128,6 +92,24 @@
     <section id="suggestions" class="suggestions" aria-labelledby="suggestions-title" hidden>
       <h2 id="suggestions-title">Suggestions</h2>
       <ul id="suggestion-list"></ul>
+    </section>
+
+    <section id="google-weather" class="google-weather" aria-labelledby="google-weather-title">
+      <div class="section-head">
+        <h2 id="google-weather-title">Compare with Google Weather</h2>
+        <div class="actions">
+          <button id="use-station-location" class="quiet" type="button">Station location</button>
+          <button id="use-my-location" class="quiet" type="button">My location</button>
+        </div>
+      </div>
+      <p id="weather-location" class="meta">Using the station’s location.</p>
+      <dl class="inline-facts">
+        <div><dt>Temperature</dt><dd id="google-temperature" class="num">—</dd></div>
+        <div><dt>Feels like</dt><dd id="google-feels-like" class="num">—</dd></div>
+        <div><dt>Conditions</dt><dd id="google-condition">—</dd></div>
+      </dl>
+      <p id="weather-comparison" role="status">Waiting for sensor readings to compare with Google Weather.</p>
+      <p class="meta"><span id="google-weather-status" role="status" aria-live="polite">Loading weather…</span> <span id="google-weather-updated"></span></p>
     </section>
 
     <section id="trends" class="trends" aria-labelledby="trends-title">
@@ -181,5 +163,6 @@
   <script src="vendor/chart.umd.js"></script>
   <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
   <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/weather.js"></script>
 </body>
 </html>

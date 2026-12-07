@@ -149,6 +149,7 @@ export class Now {
     if (r && !stale && r.quality === "good") {
       const rec = c.recommendations;
       const open = this.events.find((e) => e.type === "open_windows" && e.end_ms === null);
+      if (rec.open_windows && open) items.push(["window", "Good time to open windows", `It is ${withUnit(r.temp_c)} outside with a dew point of ${withUnit(r.dew_point_c)}, cooler than the ${withUnit(c.home.indoor_setpoint_c)} you set for indoors.`]);
       const temp = r.temp_c;
       if (temp <= 5) items.push(["info", "Bundle up", `At ${withUnit(temp)}, a warm coat and extra layers may be comfortable. Wind is not measured, so it may feel colder outside.`]);
       else if (temp <= 12) items.push(["info", "Bring a light jacket", `At ${withUnit(temp)}, a jacket or extra layer may be useful.`]);

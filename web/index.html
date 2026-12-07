@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PIP Weather</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
-<body>
+<body class="dash">
   <a class="skip" href="#now">Skip to current conditions</a>
   <div class="top">
     <div id="source-strip" class="source-strip" hidden></div>
@@ -46,13 +46,13 @@
       </ol>
     </section>
 
-    <section id="now" class="now" aria-labelledby="now-title" aria-busy="true">
+    <section id="now" class="now panel" aria-labelledby="now-title" aria-busy="true">
       <div class="section-head">
         <h2 id="now-title">Right now</h2>
         <p id="as-of" class="meta"></p>
       </div>
       <div class="now-grid">
-        <div class="primary">
+        <div class="primary metric">
           <h3>Temperature</h3>
           <p class="reading big"><span id="temp" class="num">—</span> <span class="unit" data-temp-unit></span></p>
           <p id="temp-trend" class="trend"></p>
@@ -63,7 +63,7 @@
           </dl>
           <p id="sun-affected" class="note" hidden>The sensor seems to be in direct sun, so the temperature may read high.</p>
         </div>
-        <div class="supporting">
+        <div class="supporting metric humidity-card">
           <h3>Humidity</h3>
           <p class="reading"><span id="rh" class="num">—</span> <span class="unit">%</span></p>
           <p id="rh-trend" class="trend"></p>
@@ -71,7 +71,7 @@
             <div><dt>Dew point</dt><dd id="dew" class="num">—</dd></div>
           </dl>
         </div>
-        <div class="supporting">
+        <div class="supporting metric light-card">
           <h3>Light and daylight</h3>
           <p class="reading sky"><span id="sky-icon"></span><span id="sky">—</span></p>
           <p id="sky-note" class="trend"></p>
@@ -89,12 +89,12 @@
       </details>
     </section>
 
-    <section id="suggestions" class="suggestions" aria-labelledby="suggestions-title" hidden>
+    <section id="suggestions" class="suggestions panel" aria-labelledby="suggestions-title" hidden>
       <h2 id="suggestions-title">Suggestions</h2>
       <ul id="suggestion-list"></ul>
     </section>
 
-    <section id="google-weather" class="google-weather" aria-labelledby="google-weather-title">
+    <section id="google-weather" class="google-weather panel" aria-labelledby="google-weather-title">
       <div class="section-head">
         <h2 id="google-weather-title">Compare with Google Weather</h2>
         <div class="actions">
@@ -112,7 +112,7 @@
       <p class="meta"><span id="google-weather-status" role="status" aria-live="polite">Loading weather…</span> <span id="google-weather-updated"></span></p>
     </section>
 
-    <section id="trends" class="trends" aria-labelledby="trends-title">
+    <section id="trends" class="trends panel" aria-labelledby="trends-title">
       <div class="section-head">
         <h2 id="trends-title">How conditions have changed</h2>
         <div id="windows" class="segmented" role="group" aria-label="Time range"></div>
@@ -128,14 +128,14 @@
     </section>
 
     <div id="lower" class="lower">
-      <section aria-labelledby="days-title">
+      <section class="panel" aria-labelledby="days-title">
         <div class="section-head">
           <h2 id="days-title">Recent days</h2>
           <a href="history.html">History and export</a>
         </div>
         <ol id="days" class="days"></ol>
       </section>
-      <section aria-labelledby="events-title">
+      <section class="panel" aria-labelledby="events-title">
         <div class="section-head">
           <h2 id="events-title">Events</h2>
           <button id="enable-notifications" class="quiet" type="button" hidden>Enable notifications</button>
@@ -145,7 +145,7 @@
       </section>
     </div>
 
-    <details id="health-details" class="health">
+    <details id="health-details" class="health panel">
       <summary><span class="summary-title">Sensor health</span> <span id="health-summary" class="meta"></span></summary>
       <div id="signal-chart"></div>
       <dl id="health" class="rows"></dl>
@@ -164,5 +164,6 @@
   <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
   <script type="module" src="js/app.js"></script>
   <script type="module" src="js/weather.js"></script>
+  <script type="module" src="js/theme.js?v=3"></script>
 </body>
 </html>

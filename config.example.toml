@@ -7,6 +7,7 @@ elevation_m = 30
 
 [tag]
 allowed_tx_ids = [3378]       # REPLACE with the number on your tag's sticker. Empty list = accept any good-CRC tag (dev only)
+allowed_rx_ids = []           # Your receiver's ID: the last byte of its MAC (00-00-BF = 191). Empty list = any receiver
 expected_beacon_interval_s = 1.0   # overwritten by measured median once data flows
 offline_warning_s = 30
 offline_critical_s = 600

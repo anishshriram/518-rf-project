@@ -19,6 +19,7 @@ const ORDER = ["station", "tag", "units", "home", "alerts", ...ADVANCED];
 const LABELS = {
   "station.elevation_m": "Elevation (m)",
   "tag.allowed_tx_ids": "Tag IDs (separated by commas)",
+  "tag.allowed_rx_ids": "Receiver IDs (separated by commas)",
   "tag.expected_beacon_interval_s": "Expected beacon interval (s)",
   "tag.offline_warning_s": "Offline warning after (s)",
   "tag.offline_critical_s": "Offline critical after (s)",

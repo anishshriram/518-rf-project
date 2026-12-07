@@ -127,6 +127,9 @@ def store_reading(
     allowed = config.tag.allowed_tx_ids
     if allowed and packet.tx_id not in allowed:
         return "foreign", None
+    receivers = config.tag.allowed_rx_ids
+    if receivers and packet.rx_id not in receivers:
+        return "foreign", None
 
     temp_c, rh_pct = convert(
         config, packet.temp_raw, packet.humidity_raw, source

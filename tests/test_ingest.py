@@ -72,6 +72,12 @@ def test_foreign_tag(conn, config):
     assert readings(conn) == []
 
 
+def test_foreign_receiver(conn, config):
+    config.tag.allowed_rx_ids = [191]
+    assert send(conn, config, packet(rx_id=7))["foreign"] == 1
+    assert send(conn, config, packet(rx_id=191))["accepted"] == 1
+
+
 def test_empty_allowlist_accepts_any_tag(conn, config):
     config.tag.allowed_tx_ids = []
     assert send(conn, config, packet(tx_id=5))["accepted"] == 1

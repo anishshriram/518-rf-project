@@ -53,6 +53,7 @@ class StationConfig:
 @dataclass
 class TagConfig:
     allowed_tx_ids: list = field(default_factory=lambda: [3378])
+    allowed_rx_ids: list = field(default_factory=list)
     expected_beacon_interval_s: float = 1.0
     offline_warning_s: float = 30.0
     offline_critical_s: float = 600.0
@@ -243,6 +244,10 @@ def _check_ranges(c: Config, errors: list[str]) -> None:
     check(
         all(type(i) is int and i >= 0 for i in c.tag.allowed_tx_ids),
         "tag.allowed_tx_ids must be a list of non-negative integers",
+    )
+    check(
+        all(type(i) is int and i >= 0 for i in c.tag.allowed_rx_ids),
+        "tag.allowed_rx_ids must be a list of non-negative integers",
     )
     check(
         c.tag.offline_critical_s >= c.tag.offline_warning_s,

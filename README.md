@@ -1,8 +1,8 @@
 # PIP Tag Outdoor Weather Station
 
 Outdoor weather station and real-time dashboard built on a PIP RF sensor tag
-and USB receiver. So far (milestone M6) packets are simulated or received,
-collected, sent to the server, stored in SQLite and shown on a live dashboard.
+and USB receiver. Packets from the real tag, or a simulator, are collected, sent
+to the server, stored in SQLite and shown on a live dashboard.
 
 ## Setup
 
